@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Outlook-knop "Contact opslaan".
-  Vervang overal JOUW-GITHUB-NAAM door je eigen GitHub-gebruikersnaam (zie README.md, stap 2).
+  Vervang overal nmonsieurs-svg door je eigen GitHub-gebruikersnaam (zie README.md, stap 2).
 -->
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -14,9 +14,9 @@
   <DefaultLocale>nl-NL</DefaultLocale>
   <DisplayName DefaultValue="Contact uit handtekening"/>
   <Description DefaultValue="Maakt van de handtekening van een afzender een iPhone-contact (QR-code of vCard), zonder inloggen."/>
-  <IconUrl DefaultValue="https://JOUW-GITHUB-NAAM.github.io/outlook-contact-knop/assets/icon-64.png"/>
-  <HighResolutionIconUrl DefaultValue="https://JOUW-GITHUB-NAAM.github.io/outlook-contact-knop/assets/icon-128.png"/>
-  <SupportUrl DefaultValue="https://JOUW-GITHUB-NAAM.github.io/outlook-contact-knop/"/>
+  <IconUrl DefaultValue="https://nmonsieurs-svg.github.io/outlook-contact-knop/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://nmonsieurs-svg.github.io/outlook-contact-knop/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://nmonsieurs-svg.github.io/outlook-contact-knop/"/>
   <Hosts>
     <Host Name="Mailbox"/>
   </Hosts>
@@ -28,7 +28,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://JOUW-GITHUB-NAAM.github.io/outlook-contact-knop/taskpane.html"/>
+        <SourceLocation DefaultValue="https://nmonsieurs-svg.github.io/outlook-contact-knop/taskpane.html"/>
         <RequestedHeight>450</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -77,12 +77,12 @@
       </Hosts>
       <Resources>
         <bt:Images>
-          <bt:Image id="icon16" DefaultValue="https://JOUW-GITHUB-NAAM.github.io/outlook-contact-knop/assets/icon-16.png"/>
-          <bt:Image id="icon32" DefaultValue="https://JOUW-GITHUB-NAAM.github.io/outlook-contact-knop/assets/icon-32.png"/>
-          <bt:Image id="icon80" DefaultValue="https://JOUW-GITHUB-NAAM.github.io/outlook-contact-knop/assets/icon-80.png"/>
+          <bt:Image id="icon16" DefaultValue="https://nmonsieurs-svg.github.io/outlook-contact-knop/assets/icon-16.png"/>
+          <bt:Image id="icon32" DefaultValue="https://nmonsieurs-svg.github.io/outlook-contact-knop/assets/icon-32.png"/>
+          <bt:Image id="icon80" DefaultValue="https://nmonsieurs-svg.github.io/outlook-contact-knop/assets/icon-80.png"/>
         </bt:Images>
         <bt:Urls>
-          <bt:Url id="taskpaneUrl" DefaultValue="https://JOUW-GITHUB-NAAM.github.io/outlook-contact-knop/taskpane.html"/>
+          <bt:Url id="taskpaneUrl" DefaultValue="https://nmonsieurs-svg.github.io/outlook-contact-knop/taskpane.html"/>
         </bt:Urls>
         <bt:ShortStrings>
           <bt:String id="groupLabel" DefaultValue="Contacten"/>
