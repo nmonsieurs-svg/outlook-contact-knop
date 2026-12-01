@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact uit handtekening</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="src/qrcode.js"></script>
+  <script src="src/config.js"></script>
+  <script src="src/parser.js"></script>
+  <style>
+    :root { --blauw: #0f6cbd; --rand: #d1d1d1; --tekst: #242424; --grijs: #616161; --groen: #107c10; --rood: #c50f1f; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; color: var(--tekst); margin: 0; padding: 14px; }
+    h1 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+    .sub { color: var(--grijs); margin: 0 0 12px; word-break: break-all; }
+    label { display: block; font-size: 12px; color: var(--grijs); margin: 8px 0 2px; }
+    input { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--rand); border-radius: 4px; }
+    input:focus { outline: 2px solid var(--blauw); outline-offset: -1px; border-color: transparent; }
+    .rij { display: flex; gap: 8px; } .rij > div { flex: 1; min-width: 0; }
+    button { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 4px; border: 1px solid var(--rand); background: #fff; cursor: pointer; }
+    button.primair { background: var(--blauw); border-color: var(--blauw); color: #fff; }
+    .knoppen { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    #qrblok { margin-top: 16px; text-align: center; display: none; }
+    #qr { display: inline-block; padding: 10px; background: #fff; border: 1px solid var(--rand); border-radius: 8px; }
+    #qr img, #qr svg { display: block; width: 240px; height: 240px; }
+    .uitleg { color: var(--grijs); font-size: 12px; margin: 8px auto 0; max-width: 280px; }
+    #status { margin-top: 12px; padding: 8px 10px; border-radius: 4px; display: none; white-space: pre-line; }
+    #status.ok { display: block; background: #f1faf1; color: var(--groen); }
+    #status.fout { display: block; background: #fdf3f4; color: var(--rood); }
+    #status.info { display: block; background: #f5f5f5; color: var(--tekst); }
+    details { margin-top: 14px; color: var(--grijs); }
+    pre { white-space: pre-wrap; font-size: 11px; background: #fafafa; padding: 8px; border-radius: 4px; max-height: 180px; overflow: auto; }
+    .hint { font-size: 11px; color: var(--grijs); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Contact uit handtekening</h1>
+  <p class="sub" id="bron">Mail wordt gelezen…</p>
+
+  <form id="formulier" autocomplete="off">
+    <div class="rij">
+      <div><label for="voornaam">Voornaam</label><input id="voornaam"></div>
+      <div><label for="achternaam">Achternaam</label><input id="achternaam"></div>
+    </div>
+    <label for="bedrijf">Bedrijf</label><input id="bedrijf">
+    <label for="functie">Functie</label><input id="functie">
+    <div class="rij">
+      <div><label for="mobiel">Mobiel (06)</label><input id="mobiel" inputmode="tel"></div>
+      <div><label for="vast">Vast</label><input id="vast" inputmode="tel"></div>
+    </div>
+    <label for="email">E-mail</label><input id="email" type="email">
+    <p class="hint">Controleer de velden even. Pas je iets aan, dan past de QR-code zich direct aan.</p>
+  </form>
+
+  <div id="qrblok">
+    <div id="qr" aria-label="QR-code met het contact"></div>
+    <p class="uitleg">Richt de camera van je iPhone op de code en tik op <b>Contact toevoegen</b>.<br>Staat de persoon er al in? Kies dan <b>Voeg toe aan bestaand contact</b>.</p>
+    <div class="knoppen" style="justify-content:center">
+      <button type="button" id="download">Download .vcf</button>
+    </div>
+  </div>
+
+  <div id="status" role="status"></div>
+
+  <details>
+    <summary>Gevonden handtekening</summary>
+    <pre id="handtekening"></pre>
+  </details>
+
+  <script src="src/taskpane.js"></script>
+</body>
+</html>
